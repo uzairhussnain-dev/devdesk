@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DevDesk - File Organization & Code Snippet Manager" />
+    <title>DevDesk - Developer Tools</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- ==================== SIDEBAR ==================== -->
+      <aside class="sidebar">
+        <h2>🖥️ DevDesk</h2>
+        <ul class="nav-list">
+          <li class="nav-item active" data-section="organizer">
+            📁 File Organizer
+          </li>
+          <li class="nav-item" data-section="snippets">
+            💾 Code Snippets
+          </li>
+          <li class="nav-item" data-section="dashboard">
+            📊 Dashboard
+          </li>
+        </ul>
+      </aside>
+
+      <!-- ==================== MAIN CONTENT ==================== -->
+      <main class="main">
+        <header class="main-header">
+          <h1 id="section-title">📁 File Organizer</h1>
+        </header>
+
+        <div class="main-content">
+          <!-- ==================== FILE ORGANIZER ==================== -->
+          <section id="organizer" class="section section-active">
+            <div class="panel">
+              <h2 class="section-title">🗂️ Organize Your Files</h2>
+
+              <div class="form-group">
+                <label class="form-label">Selected Folder</label>
+                <div
+                  style="
+                    display: flex;
+                    gap: var(--spacing-md);
+                    align-items: center;
+                  "
+                >
+                  <input
+                    type="text"
+                    id="path"
+                    placeholder="No folder selected"
+                    readonly
+                    style="cursor: pointer"
+                  />
+                  <button id="selectBtn" class="btn btn-primary">
+                    Browse
+                  </button>
+                </div>
+              </div>
+
+              <button
+                id="organizeBtn"
+                class="btn btn-success"
+                style="width: 100%; margin-top: var(--spacing-md)"
+              >
+                ✨ Organize Files
+              </button>
+
+              <div id="organizeAlert" class="mt-lg"></div>
+              <pre id="output" class="output-box mt-lg"></pre>
+            </div>
+          </section>
+
+          <!-- ==================== CODE SNIPPETS ==================== -->
+          <section id="snippets" class="section">
+            <div class="panel">
+              <h2 class="section-title">💾 Code Snippet Manager</h2>
+
+              <!-- Save Snippet Form -->
+              <div class="mt-lg">
+                <h3 style="margin-bottom: var(--spacing-md); color: var(--text-secondary)">
+                  ➕ Save New Snippet
+                </h3>
+
+                <div class="form-group">
+                  <label class="form-label">Snippet Title</label>
+                  <input
+                    id="title"
+                    type="text"
+                    placeholder="e.g., Array Map Function"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Language/Tag</label>
+                  <input
+                    id="tag"
+                    type="text"
+                    placeholder="e.g., JavaScript, Python, CSS"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Code</label>
+                  <textarea
+                    id="code"
+                    placeholder="Paste your code here..."
+                  ></textarea>
+                </div>
+
+                <button id="saveBtn" class="btn btn-success" style="width: 100%">
+                  💾 Save Snippet
+                </button>
+              </div>
+
+              <!-- Search Snippets -->
+              <div class="mt-lg">
+                <h3 style="margin-bottom: var(--spacing-md); color: var(--text-secondary)">
+                  🔍 Your Snippets
+                </h3>
+
+                <input
+                  id="search"
+                  type="text"
+                  placeholder="Search by title or language..."
+                  style="margin-bottom: var(--spacing-md)"
+                />
+
+                <div id="list"></div>
+                <p id="no-snippets" class="text-muted text-center mt-lg">
+                  No snippets yet. Create one to get started!
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SYSTEM DASHBOARD ==================== -->
+          <section id="dashboard" class="section">
+            <div class="panel">
+              <h2 class="section-title">📊 System Dashboard</h2>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <span class="stat-label">💻 CPU Cores</span>
+                  <span class="stat-value" id="cpu">--</span>
+                </div>
+
+                <div class="stat-card">
+                  <span class="stat-label">📦 Platform</span>
+                  <span class="stat-value" id="platform" style="font-size: var(--font-size-lg)">--</span>
+                </div>
+
+                <div class="stat-card highlight">
+                  <span class="stat-label">🗑️ Used Memory</span>
+                  <span class="stat-value" id="used">-- MB</span>
+                </div>
+
+                <div class="stat-card highlight">
+                  <span class="stat-label">✨ Free Memory</span>
+                  <span class="stat-value" id="free">-- MB</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

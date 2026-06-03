@@ -1,0 +1,41 @@
+{
+  "name": "devdesk",
+  "version": "2.0.0",
+  "description": "DevDesk - A modern desktop application for file organization, code snippet management, and system monitoring",
+  "author": "Your Name",
+  "license": "MIT",
+  "main": "main.js",
+  "type": "commonjs",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "test": "python python/test.py",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "file-organizer",
+    "snippet-manager",
+    "system-monitor",
+    "electron",
+    "desktop-app"
+  ],
+  "devDependencies": {
+    "electron": "^42.3.2"
+  },
+  "build": {
+    "appId": "com.devdesk.app",
+    "productName": "DevDesk",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "python/**/*",
+      "snippets.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    }
+  }
+}
